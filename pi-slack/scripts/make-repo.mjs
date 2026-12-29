@@ -19,6 +19,8 @@ for (const [from, name] of [
 await mkdir(join(out, ".github", "workflows"), { recursive: true });
 await cp(join(here, "ci", "ci.yml"), join(out, ".github", "workflows", "ci.yml"));
 await writeFile(join(out, ".gitignore"), "node_modules/\n");
+// The checks want the same line endings on Windows.
+await writeFile(join(out, ".gitattributes"), "* text=auto eol=lf\n*.tgz binary\n");
 // The front page's links lead into the folder the documents are in.
 for (const name of ["README.md", "SECURITY.md", "CONTRIBUTING.md"])
 	await writeFile(

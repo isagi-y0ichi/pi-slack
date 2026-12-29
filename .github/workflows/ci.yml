@@ -26,14 +26,20 @@ jobs:
       - run: npm ci --ignore-scripts
         working-directory: pi-slack
       - run: npm run check
+        if: ${{ !cancelled() }}
         working-directory: pi-environments
       - run: npm run check
+        if: ${{ !cancelled() }}
         working-directory: pi-slack
       - run: npm test
+        if: ${{ !cancelled() }}
         working-directory: pi-environments
       - run: npm test
+        if: ${{ !cancelled() }}
         working-directory: pi-slack
       - run: npm run test:page
+        if: ${{ !cancelled() }}
         working-directory: pi-environments
       - run: npm run test:page
+        if: ${{ !cancelled() }}
         working-directory: pi-slack
