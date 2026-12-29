@@ -17,6 +17,10 @@
 - With the environments plugin of this release: only an Admin changes or tests an environment, a call too large to show
   whole is refused, and a card shows every header and marks hidden characters.
 
+### Fixed
+
+- A thread's record could come back when its channel was deleted while an answer or a change of grants was being saved.
+
 ## [0.9.0] - 2026-12-29
 
 ### Security

@@ -151,7 +151,11 @@ export async function setUp(
 		});
 	const eventually = async <T>(check: () => Promise<T>): Promise<NonNullable<T>> => {
 		for (let i = 0; i < 300; i++) {
-			const value = await check();
+			// A session's worker may still be starting, or start again: Roam says so, and it is asked again.
+			const value = await check().catch((error) => {
+				if (error?.code === "unavailable") return undefined;
+				throw error;
+			});
 			if (value) return value;
 			await new Promise((resolve) => setTimeout(resolve, 100));
 		}

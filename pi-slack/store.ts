@@ -203,6 +203,8 @@ export const SlackStore = slackPlugin.local("store", {
 		allOpened: method(obj({}), arr(Opened)),
 		allPins: method(obj({}), arr(Pin)),
 		putOpened: method(Opened),
+		/** Changes a thread's record, never bringing back one that was removed since it was read. */
+		updateOpened: method(Opened),
 		/** `putOpened` with, in the same step, the key of the start it answers. */
 		putStarted: method(obj({ key: str(), opened: Opened })),
 		/** The session opened for a start; `""`: none. */
@@ -550,7 +552,8 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 			),
 			putItem: ({ person, item }, ctx) =>
 				guarded(async (tx) => {
-					tx.put(inbox, { person, key: item.key, item });
+					if ((await tx.get(sessions, { session: item.session })) !== undefined)
+						tx.put(inbox, { person, key: item.key, item });
 					return null;
 				}, ctx),
 			tones: self.queries(
@@ -708,7 +711,8 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 				guarded(async (tx) => (await tx.get(counts, { session }))?.counted ?? null, ctx),
 			putCounted: (row, ctx) =>
 				guarded(async (tx) => {
-					tx.put(counts, row);
+					// Removed while it was counted: nothing is kept of it.
+					if ((await tx.get(sessions, { session: row.session })) !== undefined) tx.put(counts, row);
 					return null;
 				}, ctx),
 			addThread: ({ log, id, thread }, ctx) =>
@@ -851,6 +855,15 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 				),
 			allFiles: (_args, ctx) =>
 				guarded(async (tx) => (await every((n, o) => tx.page(files, query(Files), n, o))).map(asFile), ctx),
+			updateOpened: (opened, ctx) =>
+				guarded(async (tx) => {
+					const now = await tx.get(sessions, { session: opened.session });
+					if (now === undefined) return null;
+					// Two writers may have read the same record: an answer marked posted stays so.
+					const posted = Math.max(now.opened.posted, opened.posted);
+					tx.put(sessions, { session: opened.session, opened: { ...opened, posted } });
+					return null;
+				}, ctx),
 			putOpened: (opened, ctx) =>
 				guarded(async (tx) => {
 					tx.put(sessions, { session: opened.session, opened });

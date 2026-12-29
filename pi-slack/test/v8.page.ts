@@ -251,7 +251,7 @@ describe("answers and messages", () => {
 		await go("Agents");
 		await page.open(`${base}/-/message/${id}${query === undefined ? "" : `?${query}`}`);
 		await page.browser.wait(`document.activeElement?.dataset.slackId === ${js(id)}`);
-		await go("Root (you)").catch(() => read(`document.querySelector('[data-slack-nav$="(you)"]').click()`));
+		await read(`document.querySelector('[data-slack-nav$="(you)"]').click()`);
 		await page.browser.wait(`document.querySelector("[data-slack-notes]")?.textContent.includes("not a heading")`);
 	});
 

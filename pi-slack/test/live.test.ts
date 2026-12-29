@@ -25,7 +25,7 @@ afterEach(() => w.close());
 /** A channel with @atlas, whose Coding asks first, and a file the scripted call would make. */
 async function setup(script?: unknown[]) {
 	const file = join(mkdtempSync(join(tmpdir(), "slack-gate-")), "ran");
-	w = await world(script ?? [callAnswer("bash", { command: `touch ${file}` }), "done."]);
+	w = await world(script ?? [callAnswer("bash", { command: `touch '${file.replaceAll("\\", "/")}'` }), "done."]);
 	const ops = await w.channel("ops");
 	const atlas = await w.agent("atlas");
 	await w.roster(w.owner, ops, "add", { members: [atlas] });

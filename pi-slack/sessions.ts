@@ -158,7 +158,7 @@ export async function resync(root: Ctx<PiRoamPrincipal>, channel?: string): Prom
 		try {
 			const row = channels.find((each) => each.channel === before.channel);
 			const opened = { ...before, admin: before.admin && whoOf(before, row).isAdmin };
-			await store.putOpened(await applyGrants(root, opened), root);
+			await store.updateOpened(await applyGrants(root, opened), root);
 			const thing = await root.get(InstructionsKind.contract, {
 				workspace: opened.session as WorkspaceId,
 				thing: opened.instructions as never,

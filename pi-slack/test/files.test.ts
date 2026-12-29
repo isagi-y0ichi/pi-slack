@@ -83,7 +83,11 @@ describe("attached files", () => {
 
 	it("holds the size and count limits on the server", async () => {
 		await assert.rejects(() => files(w.owner, "start", { scope: ops, name: "big", size: FILE_MAX + 1 }));
-		assert.equal((await put(w.owner, ops, "lie", Buffer.alloc(FILE_MAX + 1), 1)).status, 413);
+		// The server stops reading and hangs up: on Windows the answer may be lost to that, never the refusal.
+		const lie = await put(w.owner, ops, "lie", Buffer.alloc(FILE_MAX + 1), 1).catch(() => undefined);
+		if (lie !== undefined) assert.equal(lie.status, 413);
+		const kept = (await files(w.owner, "list", { scope: ops })) as unknown as { name: string }[];
+		assert.ok(!JSON.stringify(kept).includes('"lie"'), "nothing of it is kept");
 		assert.equal((await put(w.owner, ops, "short", "abc", 5)).status, 400);
 		const ids: string[] = [];
 		for (let n = 0; n < 6; n++) ids.push((await put(w.owner, ops, `f${n}`, "x")).id);

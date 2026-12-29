@@ -165,3 +165,30 @@ describe("the environments plugin, off or not answering", () => {
 		assert.equal(await envLink({ get: async () => link } as never, runtime(free(true))), link);
 	});
 });
+
+describe("what is written while a channel goes", () => {
+	it("brings nothing of it back", async () => {
+		const w = await world(["done."]);
+		try {
+			const ops = await w.channel("ops");
+			await w.roster(w.owner, ops, "add", { members: [await w.agent("atlas")] });
+			await w.post(w.owner, ops, "@atlas go");
+			const opened = await w.eventually(async () => (await w.opened())[0]);
+			await w.eventually(async () => ((await w.opened())[0]?.posted ?? 0) > 0);
+			// An older copy does not take back that its answer was posted.
+			await store(w, (rows, root) => rows.updateOpened({ ...opened, posted: 0 }, root));
+			assert.ok((await w.opened())[0]!.posted > 0);
+			const session = opened.session;
+			await store(w, async (rows, root) => {
+				await rows.forget({ sessions: [session], channel: ops, member: "" }, root);
+				await rows.updateOpened({ ...opened, posted: 1 }, root);
+				const counted = { entry: 1, stamp: 1, count: 1, first: 1, last: 1, people: [], persons: [] };
+				await rows.putCounted({ session, counted }, root).catch(() => {});
+				assert.equal(await rows.opened({ session }, root), null);
+				assert.equal(await rows.counted({ session }, root), null);
+			});
+		} finally {
+			await w.close();
+		}
+	});
+});

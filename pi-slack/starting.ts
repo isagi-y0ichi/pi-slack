@@ -137,7 +137,7 @@ export async function publish(root: Root, session: string): Promise<void> {
 	// Appended before the thread is marked, and keyed by the answer's time: stopped between, it is not posted twice.
 	await store.append({ ...args, ...sentOf(`answer:${last.at}`, [text]) }, root);
 	step("appended");
-	await store.putOpened({ ...opened, posted: last.at }, root);
+	await store.updateOpened({ ...opened, posted: last.at }, root);
 	// The answer's own time keys it: each answer is one item.
 	await notify(root, opened, { key: `finished:${opened.session}`, kind: "finished" });
 }
