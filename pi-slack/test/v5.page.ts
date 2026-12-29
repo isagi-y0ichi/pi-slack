@@ -132,7 +132,12 @@ describe("attached files", () => {
 
 describe("the command menu and direct message search", () => {
 	const menu = async (query: string, pick: string) => {
-		const key = { key: "k", code: "KeyK", windowsVirtualKeyCode: 75, modifiers: 2 };
+		const key = {
+			key: "k",
+			code: "KeyK",
+			windowsVirtualKeyCode: 75,
+			modifiers: process.platform === "darwin" ? 4 : 2,
+		};
 		await page.browser.call("Input.dispatchKeyEvent", { type: "keyDown", ...key });
 		await page.browser.call("Input.dispatchKeyEvent", { type: "keyUp", ...key });
 		await page.browser.wait(`document.activeElement?.tagName === "INPUT"`);

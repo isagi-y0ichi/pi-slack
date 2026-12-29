@@ -102,6 +102,9 @@ describe("messages that arrive while the page is away", () => {
 		assert.equal(label, "Load 70 missed messages");
 		await run(`document.querySelector("[data-slack-missed] button").click()`);
 		await page.browser.wait(`document.querySelector("[data-slack-missed]") === null`);
+		// The break goes when its loading begins; its pages come one after another.
+		for (let i = 0; i < 100 && (await held()) !== before + 320; i++)
+			await new Promise((resolve) => setTimeout(resolve, 100));
 		assert.equal(await held(), before + 320);
 	});
 });

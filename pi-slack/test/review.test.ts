@@ -11,6 +11,7 @@ import { SlackGate } from "../contract-live.ts";
 import { envLink } from "../env-server.ts";
 import { askKey, defaultRules } from "../grants.ts";
 import { inOrder } from "../order.ts";
+import { say } from "../sessions.ts";
 import { SlackStore } from "../store.ts";
 import { environment, environmentPlugins, fake } from "./env.ts";
 import { type World, world } from "./world.ts";
@@ -190,5 +191,29 @@ describe("what is written while a channel goes", () => {
 		} finally {
 			await w.close();
 		}
+	});
+});
+
+describe("an agent whose worker drops while it starts", () => {
+	const by = { kind: "person", person: "p", name: "Root" } as never;
+	const failing = (times: number, code: string) => {
+		const sent: string[] = [];
+		const send = async ({ requestId }: { requestId: string }) => {
+			sent.push(requestId);
+			if (sent.length <= times) throw Object.assign(new Error("the link closed"), { code });
+		};
+		return { sent, root: { get: async () => ({ send }) } as never };
+	};
+
+	it("is told again, as the same request, and given up on only after that", async () => {
+		const twice = failing(2, "unavailable");
+		assert.equal(await say(twice.root, "s", "go", by, "one", [1, 1, 1]), true);
+		assert.deepEqual(twice.sent, ["one", "one", "one"]);
+		const always = failing(9, "unavailable");
+		assert.equal(await say(always.root, "s", "go", by, "one", [1, 1]), false);
+		assert.equal(always.sent.length, 3);
+		const refused = failing(9, "forbidden");
+		assert.equal(await say(refused.root, "s", "go", by, "one", [1, 1]), false);
+		assert.equal(refused.sent.length, 1);
 	});
 });

@@ -341,6 +341,8 @@ export async function openSession(root: Ctx<PiRoamPrincipal>, open: Open, key = 
 export const control = (root: Ctx<PiRoamPrincipal>, session: string) =>
 	root.get(SessionControl, { session: session as never });
 
+const SAY_AGAIN = [250, 500, 1000, 2000, 4000];
+
 /** Says `text` to the session's agent; answers whether it took it. One `requestId` is said once. */
 export async function say(
 	root: Ctx<PiRoamPrincipal>,
@@ -350,12 +352,21 @@ export async function say(
 		| { readonly kind: "person"; readonly person: PersonId; readonly name: string }
 		| { readonly kind: "agent"; readonly session: never; readonly name: string },
 	requestId: string,
+	/** The waits between tries, in ms. */
+	waits: readonly number[] = SAY_AGAIN,
 ): Promise<boolean> {
-	try {
-		await (await control(root, session)).send({ text, author, requestId }, root);
-		return true;
-	} catch (error) {
-		console.warn(`slack: the first input was not taken: ${String(error)}`);
-		return false;
+	for (let tried = 0; ; tried++) {
+		try {
+			await (await control(root, session)).send({ text, author, requestId }, root);
+			return true;
+		} catch (error) {
+			const wait = waits[tried];
+			// A session's worker can lose its link while it starts; Roam starts it anew. Anything else is no better later.
+			if ((error as { code?: unknown } | null)?.code !== "unavailable" || wait === undefined) {
+				console.warn(`slack: the first input was not taken: ${String(error)}`);
+				return false;
+			}
+			await new Promise((resolve) => setTimeout(resolve, wait));
+		}
 	}
 }

@@ -19,6 +19,7 @@
 
 ### Fixed
 
+- A message whose agent lost its connection while starting waited for the next restart; it is now sent again at once.
 - A thread's record could come back when its channel was deleted while an answer or a change of grants was being saved.
 
 ## [0.9.0] - 2026-12-29
