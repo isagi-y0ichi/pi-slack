@@ -1,0 +1,8 @@
+{
+	"name": "isagi.environments-probes",
+	"version": "0.1.0",
+	"title": "Test connectors",
+	"description": "Connectors that add headers or call a change a read. Tests only.",
+	"icon": "key",
+	"requires": ["pi.harness"]
+}

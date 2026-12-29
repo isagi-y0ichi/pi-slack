@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "isagi.environments",
+	"version": "0.3.1",
+	"title": "Environments",
+	"description": "Environments that hold credentials, and agent tools that use them without seeing them.",
+	"icon": "key",
+	"requires": ["pi.things", "pi.sessions", "pi.secrets", "pi.harness"]
+}

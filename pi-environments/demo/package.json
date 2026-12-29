@@ -1,0 +1,13 @@
+{
+	"name": "isagi-environments-demo",
+	"version": "0.1.0",
+	"description": "services.list, services.status and services.restart over the fake service. Not for real use.",
+	"private": true,
+	"type": "module",
+	"keywords": [
+		"pi-roam-plugin"
+	],
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	}
+}

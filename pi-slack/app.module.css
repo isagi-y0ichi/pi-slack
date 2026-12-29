@@ -1,0 +1,2408 @@
+/* Elanor's tokens only. Three columns; a phone shows one (the page renders only that one). */
+
+.app {
+	display: grid;
+	grid-template-columns: 15rem minmax(0, 1fr) 24rem;
+	grid-template-rows: minmax(0, 1fr);
+	block-size: 100%;
+	min-block-size: 0;
+	font: var(--semantic-typography-ui-primary);
+	color: var(--semantic-color-text-primary);
+}
+
+.app:has(> .top) {
+	grid-template-rows: auto minmax(0, 1fr);
+}
+
+.app[data-pane="closed"] {
+	grid-template-columns: 15rem minmax(0, 1fr);
+}
+
+.app[data-slack="phone"] {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.top {
+	grid-column: 1 / -1;
+	display: flex;
+	justify-content: center;
+	padding: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-medium);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.left,
+.chat,
+.right,
+.pane {
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+.left {
+	overflow-y: auto;
+	padding: var(--semantic-dimension-space-padding-small);
+	border-inline-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.right {
+	border-inline-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.app[data-slack="phone"] :is(.left, .right) {
+	border: 0;
+}
+
+.pane {
+	block-size: 100%;
+}
+
+.header {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 3rem;
+	padding-inline: var(--semantic-dimension-space-padding-medium);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.title {
+	flex: 1;
+	overflow: hidden;
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.heading {
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-medium) var(--semantic-dimension-space-padding-small)
+		var(--semantic-dimension-space-padding-x-small);
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.row {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: 2.25rem;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	font: inherit;
+	color: inherit;
+	text-align: start;
+	text-decoration: none;
+}
+
+.row svg {
+	flex: none;
+	inline-size: var(--semantic-dimension-size-icon-small);
+	block-size: var(--semantic-dimension-size-icon-small);
+}
+
+a.row:hover,
+button.row:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	cursor: pointer;
+}
+
+.row[aria-current="page"],
+.row[aria-selected="true"] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.grow {
+	flex: 1;
+	overflow: hidden;
+	min-inline-size: 0;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.aside {
+	overflow: hidden;
+	min-inline-size: 0;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.empty,
+.note {
+	margin: 0;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.note {
+	padding-inline: 0;
+}
+
+.scroll .note {
+	padding-inline: var(--semantic-dimension-space-padding-small);
+}
+
+.note a {
+	color: var(--semantic-color-text-link);
+}
+
+.pad {
+	padding: var(--semantic-dimension-space-padding-medium);
+}
+
+.scroll {
+	flex: 1;
+	overflow-y: auto;
+	min-block-size: 0;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+}
+
+/* Messages sit at the bottom while there are few. */
+.messages {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-block-size: 100%;
+	padding: var(--semantic-dimension-space-padding-small);
+	box-sizing: border-box;
+}
+
+.message {
+	display: flex;
+	align-items: flex-start;
+	/* Room between a picture and the name beside it, at either density. */
+	gap: 0.5rem;
+}
+
+.messageBody {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+}
+
+.meta {
+	display: flex;
+	align-items: baseline;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.meta time {
+	font: var(--semantic-typography-ui-tertiary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.text {
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.composer {
+	position: relative;
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-medium);
+}
+
+.suggestions {
+	position: absolute;
+	inset-block-end: 100%;
+	inset-inline: var(--semantic-dimension-space-padding-medium);
+	overflow-y: auto;
+	max-block-size: 12rem;
+	padding: var(--semantic-dimension-space-padding-x-small);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+}
+
+.formEnd {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.inline {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+}
+
+.fields > *,
+.fields :is(input, textarea) {
+	box-sizing: border-box;
+	inline-size: 100%;
+}
+
+.row[data-unread] {
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.dot {
+	flex: none;
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+	border-radius: 50%;
+	background: var(--semantic-color-logo-symbol-1);
+}
+
+.divider {
+	margin-block: var(--semantic-dimension-space-padding-small);
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.avatar {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	padding: 0.1875rem;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.row .avatar svg,
+.avatar svg {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.avatar[data-large] {
+	inline-size: 4rem;
+	block-size: 4rem;
+	padding: 0.5rem;
+}
+
+.text pre {
+	overflow-x: auto;
+	margin: var(--semantic-dimension-space-padding-x-small) 0;
+	padding: var(--semantic-dimension-space-padding-small);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-surface);
+	font: var(--semantic-typography-code-primary, 0.8125rem ui-monospace, monospace);
+	white-space: pre;
+}
+
+.text code {
+	padding-inline: 0.25rem;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+	font-family: ui-monospace, monospace;
+}
+
+.text a {
+	color: var(--semantic-color-text-link);
+}
+
+.link {
+	align-self: flex-start;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-link);
+	cursor: pointer;
+}
+
+.actions {
+	display: inline-flex;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.search {
+	position: relative;
+	inline-size: min(36rem, 100%);
+}
+
+.completions,
+.searchError {
+	position: absolute;
+	z-index: 2;
+	inset-block-start: calc(100% + 0.25rem);
+	inset-inline: 0;
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-x-small);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+}
+
+.searchError {
+	padding: var(--semantic-dimension-space-padding-small);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.tabs {
+	display: flex;
+	flex: 1;
+	align-self: stretch;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.tab {
+	padding-inline: var(--semantic-dimension-space-padding-x-small);
+	border: 0;
+	border-block-end: 2px solid transparent;
+	background: none;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+	border-block-end-color: var(--semantic-color-logo-symbol-1);
+	color: var(--semantic-color-text-primary);
+}
+
+.member,
+.listRow {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 2.5rem;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+}
+
+.listRow {
+	box-sizing: border-box;
+	inline-size: 100%;
+	border: 0;
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	background: none;
+	font: inherit;
+	color: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.listRow:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.handle {
+	flex: none;
+	inline-size: 9rem;
+}
+
+.listRow .aside {
+	flex: 1;
+}
+
+.count {
+	flex: none;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.who {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+}
+
+button.who {
+	cursor: pointer;
+}
+
+.badge {
+	padding-inline: var(--semantic-dimension-space-padding-x-small);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.spacer {
+	flex: 1;
+}
+
+.buttons,
+.toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-small);
+}
+
+.toolbar {
+	padding-inline: 0;
+}
+
+.toolbar > :first-child {
+	flex: 1;
+}
+
+.page {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	overflow-y: auto;
+	min-block-size: 0;
+	padding: var(--semantic-dimension-space-padding-medium);
+}
+
+.page > * {
+	flex-shrink: 0;
+}
+
+.select {
+	max-inline-size: 11rem;
+	padding: 0.125rem 0.25rem;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-surface);
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.profileHead {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.profileName {
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.value {
+	margin: 0;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	white-space: pre-wrap;
+}
+
+.result {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding-block: var(--semantic-dimension-space-padding-small);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.dialog {
+	box-sizing: border-box;
+	inline-size: min(28rem, calc(100vw - 2rem));
+	padding: var(--semantic-dimension-space-padding-medium);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+	font: var(--semantic-typography-ui-primary);
+	color: var(--semantic-color-text-primary);
+}
+
+.dialog::backdrop {
+	background: rgb(0 0 0 / 55%);
+}
+
+.dialog > * {
+	box-sizing: border-box;
+	inline-size: 100%;
+	margin-block-end: var(--semantic-dimension-space-gap-small);
+}
+
+/* Under a message, a note lines up with its text. */
+.messageBody .note {
+	padding-inline: 0;
+}
+
+/* Days and grouped messages. */
+.day {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.dayLabel {
+	position: sticky;
+	z-index: 1;
+	inset-block-start: 0;
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin: 0;
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+	background: var(--semantic-color-background-canvas);
+	font: var(--semantic-typography-ui-tertiary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.dayLabel::before,
+.dayLabel::after {
+	content: "";
+	flex: 1;
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.message[data-head] {
+	padding-block-start: var(--semantic-dimension-space-padding-x-small);
+}
+
+.message:focus-visible {
+	outline: 2px solid var(--semantic-color-border-primary);
+	outline-offset: -2px;
+}
+
+.gutter {
+	display: flex;
+	flex: none;
+	justify-content: flex-end;
+	inline-size: 2.5rem;
+}
+
+.gutter time {
+	visibility: hidden;
+	font: var(--semantic-typography-ui-tertiary);
+	color: var(--semantic-color-text-secondary);
+	white-space: nowrap;
+}
+
+.message:hover .gutter time,
+.message:focus-within .gutter time {
+	visibility: visible;
+}
+
+.message {
+	position: relative;
+}
+
+.noteActions {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-end: 0;
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.hoverActions {
+	display: inline-flex;
+	gap: var(--semantic-dimension-space-gap-small);
+	visibility: hidden;
+}
+
+.message:hover .hoverActions,
+.message:focus-within .hoverActions {
+	visibility: visible;
+}
+
+@media (hover: none) {
+	.hoverActions {
+		visibility: visible;
+	}
+
+	.message:not([data-head]):has(.noteActions) .messageBody {
+		padding-inline-end: 6rem;
+	}
+}
+
+/* Threads. */
+.thread {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.threadRow {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	box-sizing: border-box;
+	inline-size: min(36rem, 100%);
+	block-size: 2rem;
+	margin-inline-start: calc(-1 * var(--semantic-dimension-space-padding-x-small));
+	padding-inline: var(--semantic-dimension-space-padding-x-small);
+	overflow: hidden;
+	border: var(--semantic-dimension-border-width-default) solid transparent;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	font: var(--semantic-typography-ui-secondary);
+	color: inherit;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.threadRow:hover,
+.threadRow:focus-visible {
+	border-color: var(--semantic-color-border-secondary);
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.threadRow .aside {
+	flex: 1;
+	text-align: start;
+}
+
+.go {
+	visibility: hidden;
+}
+
+.threadRow:hover .go,
+.threadRow:focus-visible .go {
+	visibility: visible;
+}
+
+.faces {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+}
+
+.faces .avatar {
+	outline: 2px solid var(--semantic-color-background-canvas);
+}
+
+.faces .avatar + .avatar {
+	margin-inline-start: -0.3rem;
+}
+
+.more {
+	margin-inline-start: 0.25rem;
+}
+
+.threadHead {
+	flex: none;
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-medium);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.threadFacts {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	white-space: nowrap;
+}
+
+.timeline {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block-start: var(--semantic-dimension-space-padding-x-small);
+	color: var(--semantic-color-text-secondary);
+}
+
+.timeline span[aria-hidden] {
+	flex: 1;
+	block-size: 2px;
+	border-radius: 1px;
+	background: var(--semantic-color-border-primary);
+}
+
+/* The agent picker. */
+.srOnly {
+	position: absolute;
+	overflow: hidden;
+	inline-size: 1px;
+	block-size: 1px;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.picker {
+	position: relative;
+	inline-size: 100%;
+}
+
+.control,
+.filter,
+.searchBox {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	box-sizing: border-box;
+	block-size: 2.25rem;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	font: var(--semantic-typography-ui-primary);
+	color: var(--semantic-color-text-primary);
+}
+
+.control:focus-within,
+.filter:focus-visible,
+.searchBox:focus-within {
+	border-color: var(--semantic-color-logo-symbol-3);
+}
+
+.control input,
+.searchInput {
+	min-inline-size: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+}
+
+.control input {
+	flex: 1;
+}
+
+.countChip {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.25rem;
+	padding-inline: 0.5rem 0.25rem;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.countChip button,
+.chevron {
+	display: inline-flex;
+	flex: none;
+	padding: 0 0.25rem;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+}
+
+.options {
+	position: absolute;
+	z-index: 3;
+	inset-block-start: calc(100% + 0.25rem);
+	inset-inline: 0;
+	overflow-y: auto;
+	box-sizing: border-box;
+	block-size: 13rem;
+	padding: var(--semantic-dimension-space-padding-x-small);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+}
+
+.options[hidden] {
+	display: none;
+}
+
+.option {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	block-size: 2.25rem;
+	padding-inline: var(--semantic-dimension-space-padding-x-small);
+	border-radius: var(--semantic-dimension-radius-small);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.option[data-active],
+.option:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.pickerRoom {
+	block-size: 15.75rem;
+}
+
+.dialog {
+	overflow: visible;
+}
+
+/* A box: empty, ticked, given from wider (dashed, an arrow) or closed (a dot). */
+.tick {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	border: 1px solid var(--semantic-color-text-secondary);
+	border-radius: 0.25rem;
+	font-size: 0.8125rem;
+	line-height: 1;
+}
+
+.tick[data-state="checked"] {
+	border-color: var(--semantic-color-logo-symbol-3);
+	background: var(--semantic-color-logo-symbol-3);
+	color: var(--semantic-color-background-canvas);
+}
+
+.tick[data-state="checked"]::after {
+	content: "✓";
+	font-weight: 700;
+}
+
+.tick[data-state="inherited"] {
+	border-style: dashed;
+	color: var(--semantic-color-text-primary);
+}
+
+.tick[data-state="inherited"]::after {
+	content: "↳";
+}
+
+.tick[data-state="closed"] {
+	border-color: transparent;
+}
+
+.tick[data-state="closed"]::after {
+	content: "·";
+	color: var(--semantic-color-text-secondary);
+}
+
+/* The tools page. */
+.toolsPage {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 0;
+	min-inline-size: 0;
+	padding: var(--semantic-dimension-space-padding-medium);
+}
+
+.oneLine {
+	flex: none;
+	overflow: hidden;
+	margin: 0;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.toolsPage .toolbar {
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	padding: 0;
+}
+
+.toolsPage .toolbar > :first-child {
+	flex: none;
+}
+
+.toolsPage .select {
+	block-size: 2.25rem;
+	inline-size: 14rem;
+}
+
+.filter {
+	inline-size: 14rem;
+}
+
+.agentFilter {
+	inline-size: 16rem;
+}
+
+.gridError {
+	flex: none;
+	overflow: hidden;
+	block-size: 1.25rem;
+	margin: 0;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.matrixScroll {
+	flex: 1;
+	overflow: auto;
+	min-block-size: 0;
+}
+
+.matrix {
+	table-layout: fixed;
+	border-spacing: 0;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.matrix th,
+.matrix td {
+	box-sizing: border-box;
+	overflow: hidden;
+	inline-size: 4.5rem;
+	block-size: 2.25rem;
+	padding: 0 0.25rem;
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	text-align: center;
+	white-space: nowrap;
+}
+
+.matrix th.scopeColumn {
+	inline-size: 7.5rem;
+}
+
+.matrix thead th {
+	position: sticky;
+	z-index: 1;
+	inset-block-start: 0;
+	background: var(--semantic-color-background-canvas);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.matrix .toolColumn {
+	position: sticky;
+	inset-inline-start: 0;
+	inline-size: 15rem;
+	background: var(--semantic-color-background-canvas);
+	text-align: start;
+	font-weight: inherit;
+}
+
+.matrix thead .toolColumn {
+	z-index: 2;
+}
+
+.groupRow th,
+.groupRow td {
+	color: var(--semantic-color-text-secondary);
+}
+
+.cellButton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.cellButton[aria-disabled="true"] {
+	cursor: default;
+}
+
+.cellButton:not([aria-disabled="true"]):hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.toolName {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+}
+
+.warning {
+	flex: none;
+	color: var(--semantic-color-logo-symbol-2);
+}
+
+.grantRow {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: 2.5rem;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	border: 0;
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	background: none;
+	font: var(--semantic-typography-ui-secondary);
+	color: inherit;
+	text-align: start;
+}
+
+button.grantRow {
+	cursor: pointer;
+}
+
+.toolHead {
+	display: flex;
+	padding: var(--semantic-dimension-space-padding-small);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.back {
+	align-self: flex-start;
+	padding: var(--semantic-dimension-space-padding-small);
+	border: 0;
+	background: none;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-link);
+	cursor: pointer;
+}
+
+.profileTools {
+	display: flex;
+	flex-direction: column;
+	max-inline-size: 36rem;
+}
+
+.app[data-slack="phone"] .toolsPage {
+	overflow-y: auto;
+}
+
+/* The search field and its chips: one height, scrolling sideways. */
+.searchBox {
+	overflow-x: auto;
+	overflow-y: hidden;
+	inline-size: 100%;
+	scrollbar-width: none;
+	white-space: nowrap;
+}
+
+.searchInput {
+	flex: none;
+}
+
+.searchInput[data-end] {
+	flex: 1;
+	min-inline-size: 8rem;
+}
+
+.word {
+	flex: none;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+}
+
+.token {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.25rem;
+	block-size: 1.625rem;
+	padding-inline: 0.375rem;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-surface);
+	font: var(--semantic-typography-ui-secondary);
+	color: inherit;
+	cursor: pointer;
+}
+
+.token em {
+	font-style: normal;
+	color: var(--semantic-color-text-secondary);
+}
+
+.token .avatar {
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	padding: 0.125rem;
+}
+
+.token[data-negated] {
+	border-style: dashed;
+	border-width: 2px;
+}
+
+.minus {
+	font-weight: 700;
+}
+
+.token[data-error] {
+	border: 1px solid var(--semantic-color-logo-symbol-1);
+}
+
+.token[data-selected],
+.word[data-selected] {
+	outline: 2px solid var(--semantic-color-logo-symbol-3);
+}
+
+/* On a phone the one-line note would lose its warning: it wraps instead. */
+@media (max-width: 40rem) {
+	.oneLine {
+		white-space: normal;
+	}
+}
+
+/* v0.4: the top bar's search, the inbox, approvals, answers, work and the composer. */
+.titleSearch {
+	inline-size: min(34rem, 50vw);
+}
+
+.listHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.needs {
+	min-inline-size: 1.25rem;
+	padding-inline: 0.3rem;
+	border-radius: 0.625rem;
+	background: var(--semantic-color-logo-symbol-1);
+	color: var(--semantic-color-background-canvas);
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: 700;
+	text-align: center;
+}
+
+/* Its place is kept, so that a run starting moves nothing. */
+.running {
+	display: inline-block;
+	min-inline-size: 6rem;
+	text-align: end;
+	white-space: nowrap;
+}
+
+.approval {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+	text-align: start;
+}
+
+.decide {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.decide .aside {
+	flex: 1 1 10rem;
+}
+
+.decide button {
+	min-block-size: 2rem;
+}
+
+.primary,
+.secondary {
+	padding: 0.125rem 0.75rem;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+.primary {
+	border-color: var(--semantic-color-logo-symbol-3);
+	background: var(--semantic-color-logo-symbol-3);
+	color: var(--semantic-color-background-canvas);
+}
+
+.asking {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	box-sizing: border-box;
+	inline-size: min(42rem, 100%);
+	padding: 0.75rem;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-inline-start: 3px solid var(--semantic-color-logo-symbol-3);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.askingHead {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.askingHead strong {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.askingHead time {
+	font: var(--semantic-typography-ui-tertiary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.itemAsk {
+	inline-size: min(42rem, 100%);
+	padding-block-start: 0.25rem;
+}
+
+/* A call's card. */
+.call {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+}
+
+.callRows {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin: 0;
+}
+
+.callRows > div {
+	display: flex;
+	align-items: baseline;
+	gap: 0.75rem;
+}
+
+.callRows dt {
+	flex: none;
+	inline-size: 9rem;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	overflow-wrap: anywhere;
+}
+
+.callRows dd {
+	flex: 1;
+	min-inline-size: 0;
+	margin: 0;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.callName {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.callBlock {
+	overflow: hidden;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.callText {
+	overflow: hidden;
+	max-block-size: 14rem;
+	padding-block: 0.5rem;
+	line-height: 1.5;
+}
+
+.callText[data-open] {
+	max-block-size: none;
+}
+
+.callCode,
+.callLine {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	tab-size: 4;
+}
+
+.callCode {
+	padding-inline: 0.75rem;
+}
+
+.callCode[data-prompt] {
+	position: relative;
+	padding-inline-start: 1.75rem;
+}
+
+.callCode[data-prompt]::before {
+	content: "$" / "";
+	position: absolute;
+	inset-inline-start: 0.75rem;
+	font-family: monospace;
+	color: var(--semantic-color-text-secondary);
+}
+
+.callLine {
+	display: flex;
+	gap: 0.5rem;
+	padding-inline: 0.75rem;
+}
+
+.callLine code {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.callLine[data-sign="-"] {
+	background: color-mix(in srgb, var(--semantic-color-logo-symbol-2) 16%, transparent);
+}
+
+.callLine[data-sign="+"] {
+	background: color-mix(in srgb, var(--semantic-color-logo-symbol-1) 18%, transparent);
+}
+
+.callMore {
+	display: block;
+	inline-size: 100%;
+	min-block-size: 2rem;
+	border: 0;
+	border-block-start: 1px solid var(--semantic-color-border-primary);
+	background: none;
+	color: var(--semantic-color-text-link);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+.callRaw {
+	align-self: flex-start;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.callWarning {
+	margin: 0;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-logo-symbol-3);
+}
+
+.hiddenChar {
+	border-radius: 0.125rem;
+	background: var(--semantic-color-logo-symbol-3);
+	color: var(--semantic-color-background-canvas);
+}
+
+.answer {
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
+	border-inline-start: 2px solid var(--semantic-color-border-primary);
+}
+
+.clamp {
+	overflow: hidden;
+	max-block-size: calc(4 * 1.5em);
+	line-height: 1.5;
+}
+
+.inboxBar {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 2.25rem;
+	padding-inline: var(--semantic-dimension-space-padding-medium);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.inboxFoot {
+	flex: none;
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-medium);
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	color: var(--semantic-color-text-secondary);
+	text-align: center;
+}
+
+.item {
+	display: flex;
+	flex: none;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: 0.5rem var(--semantic-dimension-space-padding-medium);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.itemBody {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+/* Two lines of one height each; only opened arguments make a row taller. */
+.itemLine {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 1.75rem;
+	min-inline-size: 0;
+}
+
+.itemText {
+	overflow: hidden;
+	flex: 1;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.item[data-unread] .itemText {
+	font-weight: 700;
+}
+
+.work {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	block-size: 4.75rem;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.work[data-nested] {
+	padding-inline-start: 2.5rem;
+}
+
+.workOpen {
+	display: flex;
+	flex: 1;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.workOpen .itemLine {
+	min-block-size: 1.25rem;
+}
+
+.composeBox {
+	display: flex;
+	align-items: flex-end;
+	gap: 0.25rem;
+	min-block-size: 2.75rem;
+	padding: 0.25rem;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.composeBox:focus-within {
+	border-color: var(--semantic-color-logo-symbol-1);
+}
+
+.composeBox > :first-child {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.composeBox textarea {
+	box-sizing: border-box;
+	overflow-y: auto;
+	inline-size: 100%;
+	max-block-size: calc(8 * 1.5em + 0.75rem);
+	min-block-size: 2.25rem;
+	padding-block: 0.5rem;
+	border: 0;
+	outline: 0;
+	background: none;
+	line-height: 1.5;
+	resize: none;
+}
+
+.askMark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2rem;
+	block-size: 1.125rem;
+	border: 1px solid var(--semantic-color-logo-symbol-1);
+	border-radius: 0.25rem;
+	font-size: 0.6875rem;
+	font-weight: 700;
+}
+
+.askMark[data-state="inherited"] {
+	border-style: dashed;
+}
+
+.matrix thead th {
+	block-size: 5.25rem;
+}
+
+.matrix th {
+	inline-size: 7rem;
+}
+
+.matrix th.scopeColumn {
+	inline-size: 7.5rem;
+}
+
+.matrix th.toolColumn {
+	inline-size: 15rem;
+}
+
+.agentHead {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.125rem;
+}
+
+.headName {
+	overflow: hidden;
+	max-inline-size: 100%;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.preset {
+	max-inline-size: 100%;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.confirm {
+	flex: none;
+	padding: var(--semantic-dimension-space-padding-small);
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+}
+
+.inboxBar > .link {
+	align-self: center;
+	margin-inline-start: auto;
+}
+
+[data-slack-inbox] > .empty {
+	padding: var(--semantic-dimension-space-padding-medium);
+}
+
+.itemLine > .link {
+	align-self: center;
+	white-space: nowrap;
+}
+
+/* A phone's thread row puts the last message's time on a line of its own. */
+.app[data-slack="phone"] .threadRow {
+	flex-wrap: wrap;
+	block-size: auto;
+}
+
+.app[data-slack="phone"] .thread {
+	inline-size: 100%;
+}
+
+.app[data-slack="phone"] .threadRow .aside {
+	flex: none;
+}
+
+.app[data-slack="phone"] .threadRow .go {
+	display: none;
+}
+
+.link:disabled {
+	cursor: default;
+	opacity: 0.5;
+}
+
+.app[data-slack="phone"] .callRows > div {
+	flex-direction: column;
+	gap: 0;
+}
+
+.app[data-slack="phone"] .decide .aside {
+	flex-basis: 100%;
+}
+
+.app[data-slack="phone"] .decide button {
+	flex: 1;
+	min-block-size: 2.75rem;
+}
+
+/* The approval card reads a size smaller than the messages around it. */
+.call code,
+.call .callCode,
+.call .callLine {
+	font-size: 0.8125rem;
+	line-height: 1.5;
+}
+
+.call .callLine {
+	align-items: baseline;
+}
+
+.call .callName,
+.call .callRows dt,
+.call .callWarning,
+.call .callMore,
+.call .callRaw,
+.approval .decide .aside,
+.approval .decide button {
+	font-size: 0.75rem;
+}
+
+.askingHead strong {
+	font-size: 0.875rem;
+}
+
+/* Attached files. */
+.pendingFiles,
+.files {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+	align-items: center;
+}
+
+.fileChip,
+.fileRow {
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-small);
+	align-items: center;
+	max-inline-size: 100%;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.fileChip {
+	position: relative;
+	overflow: hidden;
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
+}
+
+.fileRow {
+	padding: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-small);
+}
+
+.fileChip progress {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	inline-size: 100%;
+	block-size: 3px;
+}
+
+.fileChip[data-error] {
+	border-color: var(--semantic-color-text-negative);
+}
+
+.fileName {
+	overflow: hidden;
+	max-inline-size: 16rem;
+	min-inline-size: 0;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fileSize {
+	flex: none;
+	color: var(--semantic-color-text-secondary);
+}
+
+.thumb {
+	display: block;
+	flex: none;
+	overflow: hidden;
+	inline-size: 240px;
+	max-inline-size: 100%;
+	block-size: 160px;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.thumb img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: contain;
+}
+
+.composer[data-drop] .composeBox {
+	outline: 2px dashed var(--semantic-color-text-link);
+	outline-offset: 2px;
+}
+
+.paneFiles {
+	padding-inline: var(--semantic-dimension-space-padding-small);
+}
+
+/* Sent files, one under the other. */
+.files {
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.retry {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.missed {
+	display: flex;
+	justify-content: center;
+	padding-block: var(--semantic-dimension-space-padding-small);
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+/* The list keeps the reader's place itself; the browser's own anchoring would correct it twice. */
+.scroll[data-slack-messages] {
+	overflow-anchor: none;
+}
+
+/* Environments: the chip, its picker and the page. */
+.envChip,
+.envPicker {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.25rem;
+	align-self: flex-start;
+	padding: 0.0625rem 0.4375rem;
+	border: 1px solid color-mix(in srgb, var(--env) 60%, transparent);
+	border-radius: 999px;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-tertiary);
+	white-space: nowrap;
+}
+
+.envChip > span:first-child,
+.envPicker > span:first-child {
+	color: var(--env);
+}
+
+.envChip[data-production],
+.envPicker[data-production] {
+	border: 2px solid var(--semantic-color-text-negative);
+}
+
+.envChip[data-production] > span:first-child,
+.envPicker[data-production] > span:first-child,
+.envChip strong {
+	color: var(--semantic-color-text-negative);
+	text-transform: uppercase;
+}
+
+.envPicker {
+	align-self: center;
+	min-block-size: 1.5rem;
+}
+
+.envPicker:not([data-picked]) {
+	border-color: var(--semantic-color-border-primary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.envPicker select {
+	max-inline-size: 11rem;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-overflow: ellipsis;
+	cursor: pointer;
+}
+
+.envPicker select option {
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+}
+
+.threadEnv,
+.dmEnv {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.threadEnv,
+.dmEnv {
+	padding: 0.25rem var(--semantic-dimension-space-padding-medium);
+}
+
+.dmEnv .threadEnv {
+	padding: 0;
+}
+
+.envPage {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 0;
+	padding: var(--semantic-dimension-space-padding-medium);
+	overflow: auto;
+}
+
+.envPage > * {
+	flex: none;
+}
+
+.envColumn {
+	inline-size: min(40rem, 100%);
+}
+
+.envColumn h3 {
+	margin: 0.5rem 0 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.envTitle {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.envBadge {
+	padding: 0 0.375rem;
+	border: 1px solid var(--semantic-color-text-negative);
+	border-radius: var(--semantic-dimension-radius-small);
+	color: var(--semantic-color-text-negative);
+	font: var(--semantic-typography-ui-tertiary);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.envList {
+	display: flex;
+	flex-direction: column;
+	container-type: inline-size;
+}
+
+.envRow {
+	display: grid;
+	flex: none;
+	grid-template-columns: 0.5rem 9rem 7rem 7.5rem minmax(0, 1fr) 9rem;
+	align-items: center;
+	gap: 0.75rem;
+	block-size: 3rem;
+	padding: 0 0.5rem;
+	border: 0;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.envRow > * {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.envRow:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.envDot {
+	block-size: 0.5rem;
+	border-radius: 50%;
+	background: var(--env);
+}
+
+.envError {
+	color: var(--semantic-color-text-negative);
+}
+
+.envAdd {
+	display: flex;
+	gap: 0.5rem;
+	max-inline-size: 30rem;
+}
+
+.envAdd input {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+@container (max-width: 40rem) {
+	.envRow {
+		grid-template-columns: 0.5rem minmax(0, 1fr) auto;
+		grid-template-rows: auto auto;
+		block-size: 4rem;
+		column-gap: 0.5rem;
+		row-gap: 0;
+	}
+
+	.envRow > :nth-child(4),
+	.envRow > :nth-child(6) {
+		display: none;
+	}
+
+	.envRow > :nth-child(5) {
+		grid-column: 2 / -1;
+	}
+}
+
+.composeExtra {
+	display: contents;
+}
+
+/* A phone has no room for the chip beside the words: it takes a row of its own. */
+@media (max-width: 40rem) {
+	.composeBox:has(.composeExtra) {
+		flex-wrap: wrap;
+	}
+
+	.composeExtra {
+		display: flex;
+		order: -1;
+		flex-basis: 100%;
+	}
+
+	.composeBox:has(.composeExtra) > :has(textarea),
+	.composeBox:has(.composeExtra) > textarea {
+		flex: 1 1 0;
+		min-inline-size: 0;
+	}
+}
+
+/* v0.8: answers as Markdown. */
+.markdown {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	overflow-wrap: anywhere;
+	white-space: normal;
+}
+
+.markdown :is(h1, h2, h3, h4, h5, h6) {
+	margin-block: 0.5rem 0.25rem;
+	font-size: 1em;
+	line-height: 1.4;
+}
+
+.markdown :is(p, ul, ol, pre, table, blockquote) {
+	margin-block: 0.25rem;
+}
+
+.markdown pre {
+	max-inline-size: 100%;
+	overflow-x: auto;
+}
+
+/* An answer is read in the conversation's own face and size; code keeps its own. */
+.markdown *:not(pre, pre *, code, code *, [data-slack-host]) {
+	font-family: var(--semantic-font-family-ui);
+	font-size: inherit;
+	line-height: inherit;
+}
+
+/* A wide table scrolls inside itself. */
+.markdown table {
+	display: block;
+	max-inline-size: 100%;
+	overflow-x: auto;
+}
+
+.markdown :is(th, td) {
+	white-space: nowrap;
+}
+
+.host {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.answer .clamp {
+	max-block-size: 10em;
+}
+
+/* A message's actions keep their own room, so showing them moves nothing. */
+.rowActions {
+	position: absolute;
+	/* Above the day's sticky date. */
+	z-index: 2;
+	inset-block-start: 0;
+	inset-inline-end: 0;
+	display: flex;
+	align-items: center;
+	gap: 0.125rem;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.rowActions button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.75rem;
+	block-size: 1.5rem;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+.message:hover > .rowActions,
+.message:focus-within > .rowActions,
+.answer:hover > .rowActions,
+.answer:focus-within > .rowActions {
+	visibility: visible;
+}
+
+.actionSaid {
+	padding-inline-end: 0.25rem;
+	background: var(--semantic-color-background-canvas);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.answer {
+	position: relative;
+}
+
+.app[data-slack="desktop"] :is(.message, .answer) {
+	padding-inline-end: 8rem;
+}
+
+.app[data-slack="phone"] .rowActions {
+	inset-block-start: -1.5rem;
+}
+
+.app[data-slack="phone"] .rowActions button {
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+}
+
+.reason {
+	flex: 1 1 10rem;
+	min-inline-size: 0;
+	min-block-size: 2rem;
+	padding-inline: 0.5rem;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.app[data-slack="phone"] .reason {
+	flex-basis: 100%;
+	min-block-size: 2.75rem;
+	font-size: 1rem;
+}
+
+.banner {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0;
+	padding: 0.5rem var(--semantic-dimension-space-padding-medium);
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+	background: var(--semantic-color-background-surface);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.banner a {
+	color: var(--semantic-color-text-link);
+}
+
+.startRoom {
+	flex: none;
+	max-block-size: 60%;
+	overflow-y: auto;
+	padding: var(--semantic-dimension-space-padding-medium) var(--semantic-dimension-space-padding-medium) 0;
+}
+
+.steps {
+	max-inline-size: 36rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	text-align: start;
+}
+
+.steps header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.steps h2,
+.starters h2,
+.page section h2 {
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+/* Three shared columns: tick, what, do. Each row takes its tracks from the list, so the buttons are one width. */
+.steps ol {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	column-gap: 0.75rem;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.steps li {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	align-items: center;
+	min-block-size: 2.75rem;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.steps li > button {
+	inline-size: 100%;
+	justify-content: center;
+	font: inherit;
+}
+
+.steps li[data-done] {
+	color: var(--semantic-color-text-secondary);
+}
+
+.tick {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: 50%;
+}
+
+.messages > .steps {
+	align-self: stretch;
+}
+
+.starters {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.starter {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	padding-block: 0.5rem;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.starterText {
+	display: block;
+	color: var(--semantic-color-text-secondary);
+}
+
+.memberRow {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 3rem;
+}
+
+.memberWho {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.memberWho .badge {
+	margin-inline-start: 0.5rem;
+}
+
+.memberRole {
+	overflow: hidden;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.memberRow > .confirm {
+	flex-basis: 100%;
+}
+
+.helpBar {
+	margin-block-end: 0.75rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.helpDensity {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.page section p {
+	max-inline-size: 40rem;
+	margin: 0.25rem 0;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.helpList {
+	display: grid;
+	gap: 0.25rem;
+	margin: 0.5rem 0;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.helpList > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+}
+
+.helpList dt {
+	min-inline-size: 12rem;
+}
+
+.helpList dd {
+	margin: 0;
+}
+
+/* Compact: less air on a desktop. A phone keeps sizes a finger can hit. */
+.app[data-slack="desktop"][data-density="compact"] {
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.app[data-slack="desktop"][data-density="compact"] .row {
+	block-size: 1.75rem;
+}
+
+.app[data-slack="desktop"][data-density="compact"] .header {
+	min-block-size: 2.5rem;
+}
+
+.app[data-slack="desktop"][data-density="compact"] :is(.messages, .message[data-head], .answer) {
+	row-gap: 0.125rem;
+	padding-block: 0.125rem;
+}
+
+.app[data-slack="desktop"][data-density="compact"] .day {
+	gap: 0;
+}
+
+.app[data-slack="desktop"][data-density="compact"] .threadRow {
+	block-size: 1.625rem;
+}
+
+/* Room between two people's messages, more than inside one: what belongs together sits together. */
+.message[data-head] {
+	margin-block-start: 0.75rem;
+}
+
+.dayLabel + .message[data-head] {
+	margin-block-start: 0;
+}
+
+.app[data-slack="desktop"][data-density="compact"] .message[data-head]:not(.dayLabel + *) {
+	margin-block-start: 0.625rem;
+}
+
+/* An answer's first and last lines meet its edges; the room around it is the answer's own. */
+.answer .messageBody > .text > :first-child {
+	margin-block-start: 0;
+}
+
+.threadRow + .answer {
+	margin-block-start: 0.25rem;
+}
+
+/* An agent's icon: eight in a row, sixteen in all. */
+.facePicker {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.facePicker legend {
+	margin-block-end: 0.375rem;
+	padding: 0;
+	font-weight: 600;
+}
+
+.facePicker > div {
+	display: grid;
+	grid-template-columns: repeat(8, 2.5rem);
+	gap: 0.375rem;
+}
+
+.facePicker label {
+	position: relative;
+	display: grid;
+	cursor: pointer;
+}
+
+.facePicker .avatar {
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	padding: 0.375rem;
+	border: 2px solid transparent;
+}
+
+.facePicker input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.facePicker label:hover .avatar {
+	border-color: var(--semantic-color-border-secondary);
+}
+
+.facePicker input:checked + .avatar {
+	border-color: var(--semantic-color-text-link);
+}
+
+.facePicker input:focus-visible + .avatar {
+	outline: 2px solid var(--semantic-color-text-link);
+	outline-offset: 2px;
+}
+
+.facePicker .note {
+	margin: 0.375rem 0 0;
+	padding: 0;
+}
+
+@media (max-width: 30rem) {
+	.facePicker > div {
+		grid-template-columns: repeat(4, 2.75rem);
+	}
+}

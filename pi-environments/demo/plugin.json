@@ -1,0 +1,8 @@
+{
+	"name": "isagi.environments-demo",
+	"version": "0.1.0",
+	"title": "Environments demo tools",
+	"description": "services.list, services.status and services.restart over the fake service. Not for real use.",
+	"icon": "key",
+	"requires": ["pi.harness"]
+}

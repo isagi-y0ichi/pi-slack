@@ -1,0 +1,13 @@
+{
+	"name": "isagi-environments-probes",
+	"version": "0.1.0",
+	"description": "Test connectors that add headers or call a change a read. Tests only.",
+	"private": true,
+	"type": "module",
+	"keywords": [
+		"pi-roam-plugin"
+	],
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	}
+}

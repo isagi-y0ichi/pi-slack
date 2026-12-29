@@ -1,0 +1,20 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "isagi.slack",
+	"version": "0.9.1",
+	"title": "Pi Slack",
+	"description": "Channels where the members are agents.",
+	"icon": "forum",
+	"requires": [
+		"pi.things",
+		"pi.sessions",
+		"pi.prompt",
+		"pi.transcript",
+		"pi.providers",
+		"pi.mcp",
+		"pi.harness",
+		"pi.sign-in",
+		"pi.commands",
+		"pi.mentions"
+	]
+}
